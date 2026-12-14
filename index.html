@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perpustakaan Digital Universitas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== LOGIN ===== -->
+<div id="login">
+  <div class="login-kiri">
+    <div class="logo-baris">
+      <div class="logo-ikon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0e2042" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z"/><path d="M8 7h7M8 11h5"/></svg></div>
+      <div>Perpustakaan Digital<small>Universitas</small></div>
+    </div>
+    <div class="login-teks">
+      <h1>Pinjam buku kampus, <span>tanpa antre.</span></h1>
+      <p>Layanan peminjaman buku online untuk mahasiswa dan petugas perpustakaan.</p>
+      <ul class="poin">
+        <li><i>1</i>Cari dan cek ketersediaan buku</li>
+        <li><i>2</i>Pinjam dan pantau jatuh tempo</li>
+        <li><i>3</i>Kembalikan buku dengan bukti QR</li>
+      </ul>
+    </div>
+    <div class="rak" id="rakLogin"></div>
+  </div>
+  <div class="login-kanan">
+    <form id="fLogin">
+      <h2>Selamat datang</h2>
+      <p class="sub">Masuk untuk mengakses layanan perpustakaan.</p>
+      <div class="isian">
+        <label for="user">Username</label>
+        <svg class="ik" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7684" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        <input id="user" autocomplete="username" placeholder="Masukkan username" autofocus>
+      </div>
+      <div class="isian">
+        <label for="pass">Password</label>
+        <svg class="ik" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7684" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+        <input id="pass" type="password" autocomplete="current-password" placeholder="Masukkan password">
+        <button type="button" class="mata" id="mata" aria-label="Tampilkan password">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b7684" stroke-width="2" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <button class="btn">Masuk</button>
+      <div id="err"></div>
+      <div class="demo">Admin: <b>admin</b> / <b>admin</b><br>Mahasiswa: <b>mahasiswa</b> / <b>mahasiswa</b></div>
+      <div class="alih">Belum punya akun? <a id="keDaftar">Daftar</a></div>
+    </form>
+    <form id="fDaftar" class="hidden">
+      <h2>Buat akun</h2>
+      <p class="sub">Daftar sebagai mahasiswa untuk meminjam buku.</p>
+      <div class="isian"><label for="dNama">Nama lengkap</label><input id="dNama" autocomplete="name"></div>
+      <div class="isian"><label for="dNpm">NPM</label><input id="dNpm" inputmode="numeric" placeholder="10 digit"></div>
+      <div class="isian"><label for="dUser">Username</label><input id="dUser" autocomplete="username"></div>
+      <div class="isian"><label for="dPass">Password</label><input id="dPass" type="password" autocomplete="new-password" placeholder="minimal 4 karakter"></div>
+      <button class="btn">Daftar</button>
+      <div id="dErr"></div>
+      <div class="alih">Sudah punya akun? <a id="keLogin">Masuk</a></div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== APLIKASI ===== -->
+<div id="app" class="hidden">
+  <header><div class="wrap">
+    <div class="logo-baris">
+      <div class="logo-ikon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0e2042" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z"/><path d="M8 7h7M8 11h5"/></svg></div>
+      <div>Perpustakaan Digital<small>Universitas</small></div>
+    </div>
+    <div class="user"><span id="uInfo"></span><div class="avatar" id="uAv">A</div></div>
+    <button id="tbMenu">Menu</button>
+  </div></header>
+
+  <nav><div class="wrap"><ul id="menu">
+    <li><a href="#" data-h="beranda" class="aktif">Beranda</a></li>
+    <li><a href="#" data-h="katalog">Katalog Buku</a></li>
+    <li><a href="#" data-h="form">Peminjaman</a></li>
+    <li class="ad"><a href="#" data-h="data">Data Peminjam</a></li>
+    <li class="mh"><a href="#" data-h="data">Pinjaman Saya</a></li>
+    <li class="ad"><a href="#" data-h="akun">Daftar Akun</a></li>
+    <li class="kanan"><a href="#" id="keluar">Keluar</a></li>
+  </ul></div></nav>
+
+  <main><div class="wrap">
+
+    <!-- beranda -->
+    <section class="hal tampil" id="h-beranda">
+      <div class="kotak sapa" id="sapa"></div>
+      <div class="hero">
+        <div class="hero-teks">
+          <span class="lencana">Layanan online 24 jam</span>
+          <h1>Temukan dan pinjam buku kampus dari mana saja</h1>
+          <p>Cari buku, cek ketersediaan, dan lihat siapa yang sedang meminjam.</p>
+          <form class="cari" id="fCari">
+            <input id="cariB" placeholder="Cari judul atau penulis...">
+            <button class="btn emas">Cari</button>
+          </form>
+        </div>
+        <div class="rak" id="rakHero"></div>
+      </div>
+
+      <div class="angka ad">
+        <div><span class="ikon i-biru"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b3f7a" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z"/></svg></span><p><b id="s1">0</b>Judul buku</p></div>
+        <div><span class="ikon i-hijau"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b7a3a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><p><b id="s2">0</b>Tersedia</p></div>
+        <div><span class="ikon i-kuning"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b07a00" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p><b id="s3">0</b>Sedang dipinjam</p></div>
+        <div><span class="ikon i-merah"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b3261e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></svg></span><p><b id="s4">0</b>Terlambat</p></div>
+      </div>
+
+      <h3 class="sec">Cara meminjam buku</h3>
+      <div class="langkah">
+        <div><span>1</span><b>Cari buku</b>Gunakan pencarian dan filter di Katalog.</div>
+        <div><span>2</span><b>Isi form</b>Klik Pinjam, lalu isi nama dan NPM.</div>
+        <div><span>3</span><b>Ambil buku</b>Datang ke loket perpustakaan.</div>
+        <div><span>4</span><b>Kembalikan</b>Tunjukkan QR bukti ke petugas.</div>
+      </div>
+
+      <div class="kolom">
+        <div class="kotak">
+          <h3>Cara mengembalikan buku</h3>
+          <ul>
+            <li>Buka menu Data Peminjam, klik Kembalikan.</li>
+            <li>Sistem membuat kode dan QR bukti pengembalian.</li>
+            <li>QR bisa dikirim ke email, diunduh, atau dicetak.</li>
+            <li>Tunjukkan QR ke petugas, lalu petugas mengonfirmasi.</li>
+          </ul>
+        </div>
+        <div class="kotak">
+          <h3>Pengumuman</h3>
+          <ul>
+            <li>Masa pinjam maksimal 14 hari.</li>
+            <li>Denda Rp1.000 per hari per buku.</li>
+            <li>Bawa kartu mahasiswa saat mengambil buku.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- katalog -->
+    <section class="hal" id="h-katalog">
+      <h2 class="judul">Katalog Buku</h2>
+      <p class="ket">Buku yang sedang dipinjam menampilkan nama peminjamnya.</p>
+      <div class="panel-filter">
+        <div class="kolom-cari">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6b7684" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="cari" placeholder="Cari judul atau penulis...">
+        </div>
+        <div class="baris-chip"><span class="label-chip">Kategori</span><div class="chips" id="chipKat"></div></div>
+        <div class="baris-chip"><span class="label-chip">Status</span><div class="chips" id="chipSt"></div></div>
+      </div>
+      <div class="daftar" id="daftar"></div>
+      <p id="kosong" class="hidden">Buku tidak ditemukan.</p>
+    </section>
+
+    <!-- form -->
+    <section class="hal" id="h-form">
+      <h2 class="judul">Form Peminjaman</h2>
+      <p class="ket">Isi data berikut untuk meminjam buku.</p>
+      <div class="kolom">
+        <form class="kotak form" id="fPinjam">
+          <label>Nama lengkap</label><input id="nama">
+          <label>NPM</label><input id="npm" inputmode="numeric" placeholder="contoh: 4525210001">
+          <label>Email (untuk bukti pengembalian)</label><input id="emailP" type="email" placeholder="nama@email.com">
+          <label>Pilih buku</label><select id="pilih"></select>
+          <label>Lama pinjam</label>
+          <select id="lama"><option value="7">7 hari</option><option value="14">14 hari</option></select>
+          <button class="btn">Pinjam buku</button>
+          <div id="notif"></div>
+        </form>
+        <div class="kotak">
+          <h3>Ketentuan</h3>
+          <ul>
+            <li>Satu buku untuk satu peminjaman.</li>
+            <li>Bawa kartu mahasiswa saat mengambil buku.</li>
+            <li>Buku hilang atau rusak wajib diganti.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- data peminjam -->
+    <section class="hal" id="h-data">
+      <h2 class="judul" id="jData">Data Peminjam</h2>
+      <p class="ket" id="kData">Daftar semua peminjaman beserta statusnya.</p>
+      <div class="panel-filter">
+        <div class="kolom-cari">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6b7684" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="cariP" placeholder="Cari nama, NPM, atau judul buku...">
+        </div>
+        <div class="baris-chip"><span class="label-chip">Status</span><div class="chips" id="chipStP"></div></div>
+      </div>
+      <div class="kotak scroll">
+        <table>
+          <thead><tr><th>No</th><th>Peminjam</th><th>Buku</th><th>Tgl Pinjam</th><th>Jatuh Tempo</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="tabel"></tbody>
+        </table>
+        <p id="kosongP" class="hidden">Data tidak ditemukan.</p>
+      </div>
+    </section>
+
+  <section class="hal" id="h-akun">
+      <h2 class="judul">Daftar Akun</h2>
+      <p class="ket">Akun yang terdaftar di sistem.</p>
+      <div class="kotak scroll"><table style="min-width:520px"><thead><tr><th>No</th><th>Nama</th><th>Username</th><th>NPM</th><th>Peran</th></tr></thead><tbody id="tAkun"></tbody></table></div>
+    </section>
+
+  </div></main>
+  <footer>&copy; 2026 Perpustakaan Digital Universitas - Sepatu Super</footer>
+</div>
+
+<!-- ===== POPUP PENGEMBALIAN ===== -->
+<div id="modal" class="hidden">
+  <div class="modal-isi">
+    <h3>Bukti Pengembalian Buku</h3>
+    <p class="sub" id="bSub"></p>
+    <div class="stepper" id="stepper"></div>
+    <div id="bSukses" class="sukses hidden"></div>
+    <div id="qr"></div>
+    <div class="kode" id="bKode"></div>
+    <div class="rinci" id="bRinci"></div>
+    <div class="petunjuk noprint" id="bPetunjuk"></div>
+    <div class="noprint" id="bEmailBox">
+      <label for="bEmail">Kirim bukti ke email</label>
+      <input id="bEmail" type="email" placeholder="nama@email.com">
+      <div id="bPesan"></div>
+    </div>
+    <div class="grid-aksi noprint">
+      <button class="btn" id="bKirim">Kirim ke email</button>
+      <button class="btn garis" id="bUnduh">Unduh QR</button>
+      <button class="btn garis" id="bSalin">Salin kode</button>
+      <button class="btn garis" id="bCetak">Cetak</button>
+      <button class="btn hijau lebar" id="bOk">Konfirmasi buku diterima (petugas)</button>
+      <button class="btn garis lebar" id="bTutup">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- library pembuat QR (perlu internet) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<!-- library EmailJS (kirim email otomatis) -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
